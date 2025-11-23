@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Fund Assistant – Goal Based Investing Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top-bar">
+    <div class="container top-inner">
+      <div class="brand">
+        <div class="brand-mark"></div>
+        <div>
+          <h1>AI Fund Assistant</h1>
+          <p class="subtitle">Describe your goal. See projections. Explore sample funds.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <!-- Left column: goal templates + inputs -->
+    <section class="left-column">
+      <section class="card goals-card">
+        <div class="card-header">
+          <h2>Pick a goal or type your own</h2>
+          <p class="muted">Short, medium and long-term templates are clickable. Start with any of them.</p>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="short">Short term</button>
+          <button class="tab-btn" data-tab="medium">Medium term</button>
+          <button class="tab-btn" data-tab="long">Long term</button>
+        </div>
+
+        <div id="short" class="tab-panel active goals-panel">
+          <button class="goal-chip" data-years="1" data-risk="low">Emergency fund in 1 year</button>
+          <button class="goal-chip" data-years="2" data-risk="low">Vacation in 2 years</button>
+          <button class="goal-chip" data-years="2" data-risk="moderate">New phone / laptop</button>
+          <button class="goal-chip" data-years="3" data-risk="moderate">Bike purchase</button>
+          <button class="goal-chip" data-years="1" data-risk="low">Medical buffer</button>
+          <button class="goal-chip" data-years="3" data-risk="moderate">Upskilling / course</button>
+          <button class="goal-chip" data-years="2" data-risk="low">Rent deposit</button>
+          <button class="goal-chip" data-years="3" data-risk="moderate">Festival expenses</button>
+          <button class="goal-chip" data-years="1" data-risk="low">Short-term savings</button>
+          <button class="goal-chip" data-years="2" data-risk="low">Pet care fund</button>
+        </div>
+
+        <div id="medium" class="tab-panel goals-panel">
+          <button class="goal-chip" data-years="4" data-risk="moderate">Car in 4 years</button>
+          <button class="goal-chip" data-years="5" data-risk="moderate">Wedding fund</button>
+          <button class="goal-chip" data-years="5" data-risk="moderate">Child's school admission</button>
+          <button class="goal-chip" data-years="6" data-risk="moderate">Masters degree savings</button>
+          <button class="goal-chip" data-years="5" data-risk="moderate">Relocation fund</button>
+          <button class="goal-chip" data-years="7" data-risk="moderate">Home renovation</button>
+          <button class="goal-chip" data-years="4" data-risk="moderate">Small business capital</button>
+          <button class="goal-chip" data-years="6" data-risk="moderate">Dream international trip</button>
+          <button class="goal-chip" data-years="5" data-risk="moderate">Second-hand car</button>
+          <button class="goal-chip" data-years="7" data-risk="moderate">Parent health corpus</button>
+        </div>
+
+        <div id="long" class="tab-panel goals-panel">
+          <button class="goal-chip" data-years="10" data-risk="high">Buy a house</button>
+          <button class="goal-chip" data-years="25" data-risk="moderate">Retirement corpus</button>
+          <button class="goal-chip" data-years="15" data-risk="high">Long-term wealth creation</button>
+          <button class="goal-chip" data-years="18" data-risk="moderate">Children's higher education</button>
+          <button class="goal-chip" data-years="20" data-risk="high">Financial independence</button>
+          <button class="goal-chip" data-years="12" data-risk="moderate">Home upgrade</button>
+          <button class="goal-chip" data-years="15" data-risk="high">Real-estate corpus</button>
+          <button class="goal-chip" data-years="12" data-risk="high">Startup / angel capital</button>
+          <button class="goal-chip" data-years="20" data-risk="moderate">Legacy planning</button>
+          <button class="goal-chip" data-years="10" data-risk="moderate">Children's marriage fund</button>
+        </div>
+      </section>
+
+      <section class="card inputs-card">
+        <h2>Describe your goal</h2>
+        <p class="muted">You can also tweak the template text below or write from scratch.</p>
+        <textarea id="goalInput" rows="3" placeholder="Example: I want to save ₹10L for a car in 5 years with moderate risk."></textarea>
+
+        <div class="input-row">
+          <div class="field">
+            <label for="amountInput">Target amount (₹)</label>
+            <input type="number" id="amountInput" placeholder="e.g. 500000" />
+          </div>
+          <div class="field">
+            <label for="riskSelect">Risk preference</label>
+            <select id="riskSelect">
+              <option value="">Auto-detect from text</option>
+              <option value="low">Low</option>
+              <option value="moderate">Moderate</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+        </div>
+
+        <button id="generateBtn" class="btn-primary">Generate plan</button>
+      </section>
+    </section>
+
+    <!-- Right column: chat + projection + results -->
+    <section class="right-column">
+      <section class="card chat-card">
+        <h2>Assistant</h2>
+        <div id="chatWindow" class="chat-window">
+          <div class="chat-message bot">
+            <div class="bubble">
+              👋 Tell me your goal, amount and time horizon. I’ll estimate where you could reach and show a few sample funds that might fit this profile.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card projection-card">
+        <div class="proj-header">
+          <h2>Projected value</h2>
+          <p class="muted" id="projMeta">Set an amount and duration to see a rough, illustrative projection.</p>
+        </div>
+        <div class="slider-row">
+          <label for="yearSlider">Investment duration: <span id="yearLabel">5</span> years</label>
+          <input type="range" id="yearSlider" min="1" max="30" value="5" />
+        </div>
+        <div class="projection-value">
+          <span class="projection-amount" id="projectionValue">–</span>
+          <span class="projection-rate" id="projectionRate"></span>
+        </div>
+        <p class="tiny-note">Purely illustrative, assumes constant annualised growth. Not investment advice.</p>
+      </section>
+
+      <section class="card results-card">
+        <h2>Sample funds for this goal</h2>
+        <p class="muted" id="resultsHint">You’ll see 3–4 example funds here once a goal is generated.</p>
+        <div id="resultsList" class="results-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="footer-text">This is a static demo to showcase a goal-based investing assistant. Data is mock and for illustration only.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
